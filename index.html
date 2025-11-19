@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Win94 - Web OS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/desktop.css" />
+  <link rel="stylesheet" href="./css/window.css" />
+  <link rel="stylesheet" href="./css/taskbar.css" />
+  <link rel="stylesheet" href="./css/apps.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23007F7F'/%3E%3Ctext x='6' y='22' font-size='16' fill='white'%3E94%3C/text%3E%3C/svg%3E" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <!-- Boot Screen -->
+  <div id="boot-screen">
+    <div class="boot-logo">Win94</div>
+    <div class="boot-subtitle">Web Operating System Simulation</div>
+    <div class="boot-progress">
+      <div class="boot-bar"></div>
+    </div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop" class="hidden">
+    <!-- Wallpaper overlay -->
+    <div id="wallpaper"></div>
+
+    <!-- Desktop icons -->
+    <div id="desktop-icons">
+      <div class="desktop-icon" data-app="explorer">
+        <div class="icon-graphic my-computer-icon"></div>
+        <span>My Computer</span>
+      </div>
+      <div class="desktop-icon" data-app="notepad">
+        <div class="icon-graphic notepad-icon"></div>
+        <span>Notepad</span>
+      </div>
+      <div class="desktop-icon" data-app="paint">
+        <div class="icon-graphic paint-icon"></div>
+        <span>Paint</span>
+      </div>
+      <div class="desktop-icon" data-app="browser">
+        <div class="icon-graphic browser-icon"></div>
+        <span>Web Browser</span>
+      </div>
+      <div class="desktop-icon" data-app="settings">
+        <div class="icon-graphic settings-icon"></div>
+        <span>Settings</span>
+      </div>
+      <div class="desktop-icon" data-app="minesweeper">
+        <div class="icon-graphic minesweeper-icon"></div>
+        <span>Minesweeper</span>
+      </div>
+      <div class="desktop-icon" data-app="diablo">
+        <div class="icon-graphic diablo-icon"></div>
+        <span>Diablo</span>
+      </div>
+      <div class="desktop-icon" data-app="wolf3d">
+        <div class="icon-graphic wolf3d-icon"></div>
+        <span>Wolf3D</span>
+      </div>
+      <div class="desktop-icon" data-app="winamp">
+        <div class="icon-graphic winamp-icon"></div>
+        <span>Winamp</span>
+      </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="hidden">
+      <div class="context-item" id="ctx-refresh">Refresh</div>
+      <div class="context-item" id="ctx-properties">Properties</div>
+      <div class="context-separator"></div>
+      <div class="context-item" id="ctx-new">New Folder</div>
+    </div>
+
+    <!-- Windows container -->
+    <div id="windows-container"></div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+      <div id="start-button">
+        <span class="start-flag">&#x2756;</span>
+        <span class="start-text">Start</span>
+      </div>
+      <div id="taskbar-apps"></div>
+      <div id="taskbar-clock"></div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu" class="hidden">
+      <div class="start-menu-sidebar">
+        <div class="start-brand">Win94</div>
+      </div>
+      <div class="start-menu-content">
+        <div class="start-menu-item" data-app="explorer">My Computer</div>
+        <div class="start-menu-item" data-app="notepad">Notepad</div>
+        <div class="start-menu-item" data-app="paint">Paint</div>
+        <div class="start-menu-item" data-app="browser">Web Browser</div>
+        <div class="start-menu-item" data-app="minesweeper">Minesweeper</div>
+        <div class="start-menu-item" data-app="settings">Settings</div>
+        <div class="start-menu-item" data-app="winamp">Winamp</div>
+        <div class="start-menu-separator"></div>
+        <div class="start-menu-item" id="start-shutdown">Shut Down...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shutdown Overlay -->
+  <div id="shutdown-overlay" class="hidden">
+    <div class="shutdown-box window">
+      <div class="window-titlebar">
+        <span class="window-title">Shut Down Win94</span>
+      </div>
+      <div class="window-body">
+        <p>Are you sure you want to shut down the Win94 Web OS?</p>
+        <div class="shutdown-actions">
+          <button class="btn" id="shutdown-confirm">Yes</button>
+          <button class="btn" id="shutdown-cancel">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/fs.js"></script>
+  <script src="./js/menubar.js"></script>
+  <!-- Apps -->
+  <script src="./js/apps/explorer.js"></script>
+  <script src="./js/apps/notepad.js"></script>
+  <script src="./js/apps/paint.js"></script>
+  <script src="./js/apps/browser.js"></script>
+  <script src="./js/apps/settings.js"></script>
+  <script src="./js/apps/minesweeper.js"></script>
+  <script src="./js/apps/diablo.js"></script>
+  <script src="./js/apps/wolf3d.js"></script>
+  <script src="./js/apps/winamp.js"></script>
+  <!-- Core -->
+  <script src="./js/wm.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

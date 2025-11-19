@@ -1,0 +1,157 @@
+/* --- Windows --- */
+#windows-container {
+  position: absolute;
+  inset: 0 0 28px 0; /* Taskbar height */
+  z-index: 10;
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  background-color: var(--win95-gray);
+  /* Outset border */
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+  pointer-events: auto;
+  color: var(--win95-black);
+}
+
+.window-titlebar {
+  height: 18px;
+  background-color: var(--win95-gray-dark); /* Inactive */
+  color: var(--win95-gray);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  margin-bottom: 2px;
+  cursor: default;
+}
+
+.window.focused .window-titlebar {
+  background: linear-gradient(to right, var(--win95-blue-active), var(--win95-blue-gradient));
+  color: var(--win95-white);
+}
+
+.window-title {
+  font-weight: bold;
+  margin-left: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.window-btn {
+  width: 16px;
+  height: 14px;
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  color: var(--win95-black);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.window-btn:active {
+  border-top: 1px solid var(--win95-black);
+  border-left: 1px solid var(--win95-black);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+}
+
+.window-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.window-resize-handle {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  cursor: se-resize;
+  /* Diagonal lines */
+  background: linear-gradient(135deg, transparent 0%, transparent 50%, var(--win95-gray-dark) 50%, var(--win95-gray-dark) 100%);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  z-index: 20;
+}
+
+/* --- Menu Bar --- */
+.menu-bar {
+  display: flex;
+  background-color: var(--win95-gray);
+  padding: 1px 0;
+  position: relative;
+}
+
+.menu-btn {
+  padding: 2px 6px;
+  cursor: default;
+  position: relative;
+}
+
+.menu-btn:hover, .menu-btn.active {
+  background-color: var(--win95-blue-active);
+  color: var(--win95-white);
+}
+
+.menu-label {
+  pointer-events: none;
+}
+
+.menu-dropdown {
+  position: absolute;
+  background-color: var(--win95-gray);
+  color: var(--win95-black);
+  min-width: 150px;
+  z-index: 9999;
+  padding: 2px;
+}
+
+.menu-item {
+  padding: 2px 12px;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.menu-item:hover {
+  background-color: var(--win95-blue-active);
+  color: var(--win95-white);
+}
+
+.menu-item.disabled {
+  color: var(--win95-gray-dark);
+  text-shadow: 1px 1px 0 var(--win95-white);
+}
+
+.menu-item.disabled:hover {
+  background-color: transparent;
+  color: var(--win95-gray-dark);
+}
+
+.menu-separator {
+  height: 1px;
+  background-color: var(--win95-gray-dark);
+  border-bottom: 1px solid var(--win95-gray-light);
+  margin: 3px 2px;
+}

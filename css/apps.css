@@ -1,0 +1,198 @@
+/* --- App Specifics --- */
+
+/* Explorer */
+.explorer-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 2px;
+}
+.explorer-toolbar {
+  display: flex;
+  gap: 2px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--win95-gray-dark);
+}
+.explorer-address {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.explorer-address-bar {
+  flex: 1;
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  background: #fff;
+  padding: 2px;
+}
+.explorer-content {
+  flex: 1;
+  background: #fff;
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  padding: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: flex-start;
+  overflow: auto;
+}
+.explorer-item {
+  width: 64px;
+  text-align: center;
+  padding: 2px;
+  border: 1px dotted transparent;
+}
+.explorer-item-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.explorer-item-icon.folder-icon { background-image: url('../images/folder.png'); }
+.explorer-item-icon.notepad-icon { background-image: url('../images/notepad.png'); }
+
+/* Paint */
+.paint-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.paint-top-bar {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  background: var(--win95-gray);
+  border-bottom: 1px solid var(--win95-gray-dark);
+}
+.paint-main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.paint-tools {
+  width: 40px;
+  background: var(--win95-gray);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  gap: 4px;
+}
+.paint-tool-btn {
+  width: 24px;
+  height: 24px;
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.paint-tool-btn.active {
+  border-top: 1px solid var(--win95-black);
+  border-left: 1px solid var(--win95-black);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  background: #e0e0e0;
+}
+.paint-workspace {
+  flex: 1;
+  background: #808080;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.paint-canvas-stack {
+  background: #fff;
+  box-shadow: 2px 2px 5px #000;
+  position: relative;
+}
+.paint-layers-panel {
+  width: 120px;
+  background: var(--win95-gray);
+  border-left: 1px solid var(--win95-gray-dark);
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+}
+.paint-layer-list {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--win95-gray-dark); /* Inset */
+  overflow-y: auto;
+}
+.paint-layer-item {
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  gap: 4px;
+}
+.paint-layer-item.active {
+  background: var(--win95-blue-active);
+  color: #fff;
+}
+
+/* Minesweeper */
+.minesweeper-board {
+  border-top: 2px solid var(--win95-gray-dark);
+  border-left: 2px solid var(--win95-gray-dark);
+  border-right: 2px solid var(--win95-gray-light);
+  border-bottom: 2px solid var(--win95-gray-light);
+  padding: 0;
+}
+.ms-row {
+  display: flex;
+}
+.ms-cell {
+  width: 16px;
+  height: 16px;
+  background: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-gray-dark);
+  border-bottom: 1px solid var(--win95-gray-dark);
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ms-cell.revealed {
+  border: 1px solid var(--win95-gray-dark); /* Flat */
+  border: none;
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  width: 16px; height: 16px; /* Maintain size */
+}
+
+/* Notepad */
+.notepad-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  font-family: "Fixedsys", "Courier New", monospace;
+  font-size: 14px;
+  padding: 2px;
+  white-space: pre;
+  overflow: auto;
+  background-color: #fff;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.notepad-textarea.word-wrap {
+  white-space: pre-wrap;
+}

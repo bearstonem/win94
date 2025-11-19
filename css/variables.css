@@ -1,0 +1,13 @@
+:root {
+  /* Windows 95 Color Palette */
+  --win95-teal: #008080;
+  --win95-gray: #c0c0c0;
+  --win95-gray-light: #ffffff; /* Highlight */
+  --win95-gray-dark: #808080;   /* Shadow */
+  --win95-black: #000000;
+  --win95-blue-active: #000080;
+  --win95-blue-gradient: #1084d0;
+  --win95-white: #ffffff;
+  
+  --font-ui: "MS Sans Serif", "Segoe UI", Tahoma, sans-serif;
+}

@@ -1,0 +1,162 @@
+/* --- Taskbar --- */
+#taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  z-index: 100;
+}
+
+#start-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  height: 22px;
+  background-color: var(--win95-gray);
+  /* Outset border */
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#start-button:active {
+  border-top: 1px solid var(--win95-black);
+  border-left: 1px solid var(--win95-black);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: none;
+  padding: 3px 3px 1px 5px;
+}
+
+.start-flag {
+  width: 16px;
+  height: 16px;
+  background-image: url('../images/start-icon.png');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#taskbar-apps {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  padding-left: 2px;
+}
+
+.taskbar-item {
+  width: 160px;
+  height: 22px;
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar-item.active {
+  background-color: #e0e0e0; /* Dotted pattern simulation? */
+  border-top: 1px solid var(--win95-black);
+  border-left: 1px solid var(--win95-black);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset; /* Simplified inset */
+  font-weight: bold;
+}
+
+#taskbar-clock {
+  width: 70px;
+  height: 22px;
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: 1px 1px 0 var(--win95-black) inset, -1px -1px 0 var(--win95-gray) inset;
+  background-color: var(--win95-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* --- Start Menu --- */
+#start-menu {
+  position: absolute;
+  bottom: 28px;
+  left: 2px;
+  width: 180px;
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  display: flex;
+  z-index: 101;
+}
+
+#start-menu.hidden {
+  display: none;
+}
+
+.start-menu-sidebar {
+  width: 24px;
+  background: var(--win95-gray-dark);
+  color: var(--win95-gray);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 4px 0;
+  background: linear-gradient(to right, #000080, #1084d0); /* Win95 sidebar is actually gray with banner image, but this is close enough */
+  color: white;
+}
+
+.start-menu-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+}
+
+.start-menu-item {
+  padding: 4px 8px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.start-menu-item:hover {
+  background-color: var(--win95-blue-active);
+  color: var(--win95-white);
+}
+
+.start-menu-separator {
+  height: 1px;
+  background-color: var(--win95-gray-dark);
+  border-bottom: 1px solid var(--win95-gray-light);
+  margin: 4px 2px;
+}

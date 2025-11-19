@@ -1,0 +1,132 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  background-color: #000;
+  color: var(--win95-black);
+}
+
+/* --- Utils: Borders --- */
+/* Standard 3D Border (Outset) */
+.win95-border-outset {
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+}
+
+/* Inset Border (Sunken) */
+.win95-border-inset {
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: 1px 1px 0 var(--win95-black) inset, -1px -1px 0 var(--win95-gray) inset;
+}
+
+/* --- Controls --- */
+.btn {
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  padding: 2px 6px;
+  color: var(--win95-black);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn:active {
+  border-top: 1px solid var(--win95-black);
+  border-left: 1px solid var(--win95-black);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: none;
+  padding: 3px 5px 1px 7px; /* Shift text */
+}
+
+.text-input, .text-area {
+  border-top: 1px solid var(--win95-gray-dark);
+  border-left: 1px solid var(--win95-gray-dark);
+  border-right: 1px solid var(--win95-gray-light);
+  border-bottom: 1px solid var(--win95-gray-light);
+  box-shadow: 1px 1px 0 var(--win95-black) inset, -1px -1px 0 var(--win95-gray) inset;
+  background: var(--win95-white);
+  padding: 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  outline: none;
+}
+
+/* --- Boot Screen --- */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--win95-white);
+  z-index: 9999;
+  font-family: "Courier New", monospace;
+}
+
+.boot-logo {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.boot-progress {
+  width: 300px;
+  height: 20px;
+  border: 2px solid var(--win95-gray);
+  padding: 2px;
+}
+
+.boot-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--win95-blue-active);
+  transition: width 0.2s;
+}
+
+/* Shutdown Overlay */
+#shutdown-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    45deg,
+    #000 0,
+    #000 2px,
+    #333 2px,
+    #333 4px
+  );
+  opacity: 0.8;
+}
+
+#shutdown-overlay.hidden {
+  display: none;
+}
+
+.shutdown-box {
+  width: 260px;
+}

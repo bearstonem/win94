@@ -1,0 +1,121 @@
+/* --- Desktop --- */
+#desktop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--win95-teal);
+  overflow: hidden;
+}
+
+#desktop.hidden {
+  display: none;
+}
+
+#wallpaper {
+  position: absolute;
+  inset: 0;
+  /* Default is solid teal, handled by JS or fallback */
+  z-index: 0;
+}
+
+/* --- Icons --- */
+#desktop-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.desktop-icon {
+  position: absolute;
+  width: 75px;
+  padding: 4px;
+  color: var(--win95-white);
+  text-align: center;
+  font-size: 11px;
+  cursor: default;
+  pointer-events: auto;
+  border: 1px dotted transparent;
+}
+
+.desktop-icon:hover {
+  /* No hover effect in Win95 usually, just cursor */
+}
+
+.desktop-icon.selected {
+  background-color: var(--win95-blue-active);
+  border: 1px dotted var(--win95-gray-light); /* Focus rect */
+}
+.desktop-icon.selected span {
+  background-color: var(--win95-blue-active);
+}
+
+.desktop-icon .icon-graphic {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 4px;
+  background-repeat: no-repeat;
+  background-position: center;
+  /* Placeholder styles for icons */
+}
+
+.my-computer-icon { background-image: url('../images/my-computer.png'); }
+.folder-icon { background-image: url('../images/folder.png'); }
+.notepad-icon { background-image: url('../images/notepad.png'); }
+.paint-icon { background-image: url('../images/paint.png'); }
+.browser-icon { background-image: url('../images/browser.png'); }
+.settings-icon { background-image: url('../images/settings.png'); }
+.minesweeper-icon { background-image: url('../images/minesweeper.png'); }
+.diablo-icon { background-image: url('../images/diablo.png'); }
+.wolf3d-icon { background-image: url('../images/msdos.png'); }
+.winamp-icon { background-image: url('../images/winamp.png'); }
+
+/* Positions */
+.desktop-icon:nth-child(1) { top: 10px; left: 10px; }
+.desktop-icon:nth-child(2) { top: 100px; left: 10px; }
+.desktop-icon:nth-child(3) { top: 190px; left: 10px; }
+.desktop-icon:nth-child(4) { top: 280px; left: 10px; }
+.desktop-icon:nth-child(5) { top: 370px; left: 10px; }
+.desktop-icon:nth-child(6) { top: 460px; left: 10px; }
+.desktop-icon:nth-child(7) { top: 10px; left: 100px; } /* Start new column */
+.desktop-icon:nth-child(8) { top: 100px; left: 100px; }
+.desktop-icon:nth-child(9) { top: 190px; left: 100px; }
+
+/* --- Context Menu --- */
+#context-menu {
+  position: absolute;
+  background-color: var(--win95-gray);
+  border-top: 1px solid var(--win95-gray-light);
+  border-left: 1px solid var(--win95-gray-light);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow: 1px 1px 0 var(--win95-gray-dark) inset, -1px -1px 0 var(--win95-gray-dark) inset;
+  padding: 2px;
+  z-index: 9999;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+#context-menu.hidden {
+  display: none;
+}
+
+.context-item {
+  padding: 2px 12px;
+  cursor: default;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--win95-black);
+}
+
+.context-item:hover {
+  background-color: var(--win95-blue-active);
+  color: var(--win95-white);
+}
+
+.context-separator {
+  height: 1px;
+  background-color: var(--win95-gray-dark);
+  border-bottom: 1px solid var(--win95-gray-light);
+  margin: 3px 2px;
+}
